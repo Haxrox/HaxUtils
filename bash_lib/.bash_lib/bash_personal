@@ -1,0 +1,24 @@
+#! /bin/bash
+
+# shellcheck disable=SC2155
+readonly BASH_LIB_ROOT=$(dirname "${BASH_SOURCE[0]}")
+
+# shellcheck source=/dev/null
+source "${BASH_LIB_ROOT}/bash_aliases"
+export UTIL_NAME="Init"
+# shellcheck source=/dev/null
+source "${BASH_LIB_ROOT}/logging/logging.sh"
+
+# Code
+function main() {
+  # Libraries loader
+  echo_info "Loading libraries:"
+  for lib in "${BASH_LIB_ROOT}"/*_lib/; do
+    echo_info "  $(basename "${lib}")"
+
+    # shellcheck source=/dev/null
+    source "${lib}/$(basename "${lib}").sh"
+  done
+}
+
+main "$@"
