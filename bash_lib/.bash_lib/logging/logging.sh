@@ -30,7 +30,8 @@ function bash_lib_log_msg {
   coloured_level=$(printf '%b' "${level_colour}${padded_level}")
 
   # shellcheck disable=SC2059
-  printf "${BASH_LIB_STATUS_FORMAT}" "${coloured_level}" "${UTIL_NAME}" "${message}"
+  # printf "${BASH_LIB_STATUS_FORMAT}" "${coloured_level}" "${UTIL_NAME}" "${message}"
+  printf "${BASH_LIB_STATUS_FORMAT}" "${coloured_level}" "${message}"
 }
 function bash_lib_log_multiline {
   local level_text="$1"
