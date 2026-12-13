@@ -2,9 +2,18 @@
 
 source "${BASH_LIB_ROOT}/logging/colours.sh"
 
+export VIRTUAL_ENV_DISABLE_PROMPT=1
+
 PROMPT_PREPEND=""
 PROMPT_APPEND=""
-DEFAULT_PROMPT="$(echo '${PROMPT_PREPEND}')\[${B_GREEN}\][\@]\[${RED}\]$(echo '$(__git_ps1 ["%s"])')$(echo '${PROMPT_APPEND}')\[${B_BLUE}\]\w/\[${NO_COLOUR}\]$ "
+
+function _venv_prompt() {
+  if [[ -n "${VIRTUAL_ENV:-}" ]]; then
+    printf '[%s]' "$(basename "${VIRTUAL_ENV}")"
+  fi
+}
+
+DEFAULT_PROMPT="\$(echo \"\${PROMPT_PREPEND}\")\[${B_GREEN}\][\@]\[${B_YELLOW}\]\$(_venv_prompt)\[${RED}\]\$(__git_ps1 [\"%s\"])\$(echo \"\${PROMPT_APPEND}\")\[${B_BLUE}\]\w/\[${NO_COLOUR}\]$ "
 
 function setPrompt() {
   local ps1="$1"
