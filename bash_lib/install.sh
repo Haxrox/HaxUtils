@@ -89,6 +89,8 @@ function main() {
   for lib_status in "${install_libs_status[@]}"; do
     echo_info "  ${lib_status}"
   done
+
+  echo_info "Please restart your terminal or run 'source ${BASHRC}' to apply changes."
 }
 
 main "$@"
