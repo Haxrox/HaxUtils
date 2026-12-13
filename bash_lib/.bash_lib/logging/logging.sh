@@ -9,7 +9,8 @@ readonly _HAXUTILS_LOGGING_LOADED=1
 source "${BASH_LIB_ROOT}/logging/colours.sh"
 
 readonly BASH_LIB_TAG="${B_BLUE}[HaxUtils]${NO_COLOUR}"
-readonly BASH_LIB_STATUS_FORMAT="${BASH_LIB_TAG} %s${NO_COLOUR} | %s: %s\n"
+# readonly BASH_LIB_STATUS_FORMAT="${BASH_LIB_TAG} %s${NO_COLOUR} | %s: %s\n"
+readonly BASH_LIB_STATUS_FORMAT="${BASH_LIB_TAG} %s${NO_COLOUR} | %s\n"
 
 declare -A BASH_LIB_LEVEL_COLORS=(
   ["Info"]="${B_CYAN:-}"

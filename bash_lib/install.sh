@@ -35,6 +35,7 @@ function parse_args() {
 
 function main() {
   local debug=0;
+  local install_libs_status=()
   parse_args debug "$@"
 
   if (( debug )); then
@@ -64,6 +65,30 @@ function main() {
 
   echo_info "Creating symlink to ${BASH_LIB_ROOT} in ${BASH_LIB_SYMLINK}"
   ln -s "${BASH_LIB_ROOT}" "${BASH_LIB_SYMLINK}"
+
+  echo_info "Installing .bash_lib libraries"
+  for lib in "${BASH_LIB_ROOT}"/*_lib/; do
+    lib_name="$(basename "${lib}")"
+    lib_name="${lib_name/_lib/}"
+    lib_installer="${lib}/${lib_name}_install.sh"
+
+    if [[ -f "${lib_installer}" ]]; then
+      echo_info "Installing ${lib_name}"
+      eval "${lib_installer}"
+      local status_code=$?
+
+      if [[ ${status_code} -ne 0 ]]; then
+        install_libs_status+=("${B_YELLOW}${lib_name}${NO_COLOUR} ❌")
+      else
+        install_libs_status+=("${B_GREEN}${lib_name}${NO_COLOUR} ✔️")
+      fi
+    fi
+  done
+
+  echo_info "Library installation complete:"
+  for lib_status in "${install_libs_status[@]}"; do
+    echo_info "  ${lib_status}"
+  done
 }
 
 main "$@"

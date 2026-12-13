@@ -14,10 +14,18 @@ function main() {
   # Libraries loader
   echo_info "Loading libraries:"
   for lib in "${BASH_LIB_ROOT}"/*_lib/; do
-    echo_info "  $(basename "${lib}")"
+    lib_name="$(basename "${lib}")"
+    lib_name="${lib_name/_lib/}"
 
     # shellcheck source=/dev/null
-    source "${lib}/$(basename "${lib}").sh"
+    source "${lib}/${lib_name}_lib.sh"
+
+    status_code=$?
+    if [[ ${status_code} -ne 0 ]]; then
+      echo_err "  ${lib_name} - ${status_code} ❌"
+    else
+      echo_info "  ${lib_name} ✔️"
+    fi
   done
 }
 

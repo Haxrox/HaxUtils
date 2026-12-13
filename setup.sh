@@ -14,17 +14,43 @@ readonly UBUNTU_DEPS=(
   "ripgrep"
 )
 
+function dep_installed() {
+  local dep="$1"
+
+  if apt list -q --installed "${dep}" 2>/dev/null | grep -q "installed"; then
+    return 0
+  else
+    return 1
+  fi
+}
+
 function main() {
+  local deps_status=()
   echo_info "Starting setup script..."
 
   echo_info "Checking for required dependencies..."
   for dep in "${UBUNTU_DEPS[@]}"; do
-    if ! command -v "${dep}" &> /dev/null; then
-      echo_info "- ${B_YELLOW}${dep}${NO_COLOUR} ❌"
+    if ! dep_installed "${dep}"; then
+      echo_info "Dependency '${dep}' not found. Installing..."
       sudo apt-get install -y "${dep}"
     fi
-    echo_info "- ${B_GREEN}${dep}${NO_COLOUR} ✅"
+
+    if ! dep_installed "${dep}"; then
+      echo_err "Failed to install dependency '${dep}'. Please install it manually."
+      deps_status+=("${B_YELLOW}${dep}${NO_COLOUR} ❌")
+    else
+      echo_info "Dependency '${dep}' is installed."
+      deps_status+=("${B_GREEN}${dep}${NO_COLOUR} ✅")
+    fi
   done
+
+  echo_info "Dependency check complete:"
+  for dep_status in "${deps_status[@]}"; do
+    echo_info "  ${dep_status}"
+  done
+
+  echo_info "Installing .bash_lib"
+  eval "${BASH_LIB_ROOT}/../install.sh"
 }
 
 main "$@"
