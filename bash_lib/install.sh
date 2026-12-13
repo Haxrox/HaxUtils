@@ -64,7 +64,7 @@ function main() {
   fi
 
   echo_info "Creating symlink to ${BASH_LIB_ROOT} in ${BASH_LIB_SYMLINK}"
-  ln -s "${BASH_LIB_ROOT}" "${BASH_LIB_SYMLINK}"
+  ln -sf "${BASH_LIB_ROOT}" "${BASH_LIB_SYMLINK}"
 
   echo_info "Installing .bash_lib libraries"
   for lib in "${BASH_LIB_ROOT}"/*_lib/; do
